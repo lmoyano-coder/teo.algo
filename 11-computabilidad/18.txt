@@ -1,0 +1,16 @@
+18. Una MT M sobre Σ = {a, b} tiene el siguiente comportamiento:
+● Estado inicial: q0
+● Si está en q0 y lee a: escribe X, mueve R, va a q1
+● Si está en q1 y lee a: mueve R, queda en q1
+● Si está en q1 y lee b: escribe X, mueve R, va a q2
+● Si está en q2 y lee b: mueve R, queda en q2
+● Si está en q2 y lee ⊔: va a q_accept
+● Cualquier otra combinación: va a q_reject
+a. Determinar el lenguaje que reconoce M.
+b. ¿Acepta M la cadena vacía?
+c. ¿Es M un decisor?
+respuesta:
+a. {w=a*b* / con cantidad a >= 1, cantidad b >= 1}
+b. no acepta la cadena vacía.
+c. Si es un decisor. Como siempre va a la derecha no hay forma que loopee.
+corregido por chatgpt: esta bien √

@@ -26,3 +26,5 @@ m2: alfabeto={a,b}, estado inicial=q1, F={q3,q13,q123}, estados = {q1,q2,q3,q12,
 | q12  |  q123  |   q13  |
 | q13  |  q12   |   q12  |
 | q123 |  q123  |  q123  |
+
+lo verifique y chatgpt dio la misma respuesta.

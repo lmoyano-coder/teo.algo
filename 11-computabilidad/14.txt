@@ -1,7 +1,7 @@
 14. Para cada lenguaje, construir un autómata de pila que lo reconozca
 a. L={ w ∈ {a,b}* / el número de a sea igual al número de b}
 idem que el b pero hay que usar 2 simbolos en el stack(x,y) si a lee y lo borra, si lee x stackea x.
-si b lee x lo borra y si lee y lo stackea con y. O con doble pila
+si b lee x lo borra y si lee y lo stackea con y. 
 b. L={w / w es una cadena de paréntesis balanceados}
 14.b alfabeto = {(,)}, estado inicial=q0, alfabetoStack={1,$}, F={q1, q3}, 
 |input|  (    |  (    |  (    |   )   |   )   |  )    |   e   |   e   |   e   |
@@ -10,3 +10,5 @@ b. L={w / w es una cadena de paréntesis balanceados}
 | q1  |  q1,1 | q1,1  | q1,1  |  q1,e |   0   | q2,e  | q2,e  |  q2,e |  q3,e |
 | q2  |  q2,e |  q2,e |  q2,e |  q2,e |  q2,e |  q2,e |  q2,e |  q2,e |  q2,e |
 | q3  |  0    |  0    |  0    |  0    |  0    |  0    |  0    |  0    |  0    |
+
+lo verifique y chatgpt dio la misma respuesta.
