@@ -1,0 +1,89 @@
+7. Construir un autómata finito no deterministico, que reconozca los lenguajes
+conformados por:
+a. El lenguaje del punto 4.a unión 4.b
+b. El lenguaje del punto 4.d intersección 4.e
+c. El lenguaje del punto 4.h intersección 4.i
+siendo
+4.a. {w / w tiene al menos 3 unos }
+4.b. {w / w comienza con 1 cero }
+4.d. { w / w tiene como mucho dos ceros }
+4.e. { w / w tiene en posiciones impares cero }
+4.h. { w / w no contiene la cadena 11 }
+4.i. { w / la longitud de w es mayor a 3 }
+
+7. a. {w / w tiene al menos 3 unos o w comienza con 1 0} 
+alfabeto={0,1,e}
+transicion(q1,e) = {estado inicial de 4.a, estado inicial de 4.b},
+tengo un estado por cada combinacion posible de estados de 4.a y 4.b, la funcion actua
+como lo haría en 4.a y 4.b
+estados de aceptacion = {xy / x E F_a o y E f_b}
+4.a: alfabeto = {0,1}, estado inicial q0
+tabla transicion:
+estado fila, input columna
+| q  | 0  | 1  |
+| q0 | q0 | q1 |     
+| q1 | q1 | q2 |
+| q2 | q2 | q3 |
+| q3 | q3 | q3 |
+F=q3
+4.b. {w / w comienza con 1 cero }
+alfabeto = {0,1}, estado inicial q0
+hay dos opciones, o tiene que comenzar con solo un 0, es decir debe comenzar con 01
+o puede comenzar con 0 seguido de cualquier cosa. Primera posibildad(comenzar por 01):
+estado fila, input columna
+| q  | 0  | 1  |
+| q0 | q1 | q2 |  
+| q1 | q2 | q3 | 
+| q2 | q2 | q2 |
+| q3 | q3 | q3 |
+F=q3
+Segunda posibildad 0*:
+| q  | 0  | 1  |
+| q0 | q1 | q2 |  
+| q1 | q1 | q1 | 
+| q2 | q2 | q2 |
+F=q1
+---------------------------
+7.b. El lenguaje del punto 4.d intersección 4.e:
+4.d. { w / w tiene como mucho dos ceros }
+alfabeto = {0,1}, estado inicial q0
+| q  | 0  | 1  |
+| q0 | q1 | q0 |  
+| q1 | q2 | q1 | 
+| q2 | q3 | q2 |
+| q3 | q3 | q3 |
+F={q0,q1,q2}
+4.e. { w / w tiene en posiciones impares cero }
+alfabeto = {0,1}, estado inicial q0
+suponiendo que la primer posicion es la posicion 0:
+| q  | 0  | 1  |
+| q0 | q1 | q1 |  
+| q1 | q1 | q2 | 
+| q2 | q2 | q2 |
+F={q1,q2}
+nos piden la interseccion entre los lenguajes e y d. 
+el resultado de una intersección debe estar en ambos lenguajes.
+entonces: alfabeto = {0, 1, /epsilon}, 
+estado inicial = (q_inicial_d,q_inicial_e)
+transicion((qi,qj), k) = {(qx,qy) / transicion_d(qi,k) = qx  y transicion_e(qj,k) = qy}
+F = {(qi,qj) / qi E f_d y qj E f_e}
+
+-------------
+7.c. El lenguaje del punto 4.h intersección 4.i
+4.h. { w / w no contiene la cadena 11 }
+alfabeto = {0,1}, estado inicial q0.
+| q  | 0  | 1  |
+| q0 | q0 | q1 |  
+| q1 | q0 | q2 | 
+| q2 | q2 | q2 |
+F= {q0,q1}
+4.i. { w / la longitud de w es mayor a 3 }
+alfabeto = {0,1}, estado inicial q0.
+| q  | 0  | 1  |
+| q0 | q1 | q1 |  
+| q1 | q2 | q2 | 
+| q2 | q3 | q3 |
+| q3 | q4 | q4 |
+| q4 | q4 | q4 |
+F=q4
+7.c = misma construccion que el anterior: producto cartesiano de los estados

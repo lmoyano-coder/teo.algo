@@ -1,0 +1,23 @@
+# 2. Dado los siguientes diagramas (grafico automatas.png) de dos autómatas finitos deterministicos, responder
+# las siguientes preguntas:
+# a. ¿Cuál es su estado de inicio?
+# b. ¿Cuáles son sus estados de aceptación?
+# c. ¿La máquina acepta la cadena 100100?
+# d. Establecer la secuencia de estados por la que atraviesa al computar la
+# cadena 01110010
+# e. ¿El resultado de procesar la cadena vacía, es de aceptación?
+
+# 2.1.a) q1.
+# b) q3
+# c) no, la maquina no acepta la cadena 100100
+# d) q1.01110010->0q3.1110010->01q4.110010->011q2.10010->0111q40010->01110q1.010
+# ->011100q3.10->0111001q4.0->01110010q1 => no acepta   
+# e) no acepta.
+
+# 2.2.a) q1.
+# b) q1 y q4
+# c) si, la maquina si acepta la cadena 100100
+# d) q1.01110010->0q5.1110010->01q4.110010->011q4.10010->0111q40010->01110q5.010
+# ->011100q4.10->0111001q4.0->01110010q5 => no acepta   
+# e) si acepta la cadena vacía.
+

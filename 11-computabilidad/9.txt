@@ -1,0 +1,28 @@
+9. Dados los siguientes autómatas finitos no deterministicos construir su equivalentes
+autómatas finitos deterministicos
+imagen grafico-2
+m1: alfabeto={a,b}, estado inicial=q1, F={q1}, estados = {q1,q2}
+| q  |  a    | b     | 
+| q1 | q2    | null  | 
+| q2 | q2    |{q1,q2}|
+ transformado a deterministo:
+m1: alfabeto={a,b}, estado inicial=q1, F={q1,q12}, estados = {q1,q2,q12}
+| q  |  a    |   b   | 
+| q1 |  q2   |  null | 
+| q2 |  q2   |  q12  |
+| q12|  q2   |  q12  |
+
+m2: alfabeto={a,b}, estado inicial=q1, F={q3}, estados = {q1,q2,q3}
+| q  |  a    |   b   | 
+| q1 |{q1,q2}|  q1   | 
+| q2 |  q3   |  q3   |
+| q3 |  q1   |{q1,q2}|
+deterministico:
+m2: alfabeto={a,b}, estado inicial=q1, F={q3,q13,q123}, estados = {q1,q2,q3,q12,q13,q123}
+| q    |  a     |   b    | 
+| q1   |  q12   |   q1   | 
+| q2   |  q3    |   q3   |
+| q3   |  q1    |   q12  |
+| q12  |  q123  |   q13  |
+| q13  |  q12   |   q12  |
+| q123 |  q123  |  q123  |
